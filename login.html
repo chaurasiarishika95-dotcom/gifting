@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in to EchoGifts</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+header { border-bottom: 1px solid var(--line); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 76px; }
+main { flex: 1; width: min(460px, 100% - 40px); margin: auto; padding: 48px 0 64px; display: flex; flex-direction: column; justify-content: center; }
+h1 { font-size: clamp(34px, 7vw, 44px); margin-bottom: 10px; }
+#sub { color: var(--soft); margin-bottom: 28px; }
+main .btn { width: 100%; }
+#google { background: #fff; border-color: var(--line); color: #2a2a2a; border-radius: 8px; }
+#google:hover:enabled { background: var(--panel); }
+.or { display: flex; align-items: center; gap: 14px; color: var(--soft); font-size: 15px; margin: 22px 0; }
+.or::before, .or::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
+form { display: grid; gap: 18px; }
+label { display: block; font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+input { width: 100%; min-height: 50px; padding: 10px 14px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); font: inherit; }
+input:focus { outline: 3px solid var(--gold); border-color: var(--accent); }
+.hint { color: var(--soft); font-size: 14.5px; margin-top: 6px; }
+.text { background: none; border: 0; padding: 10px 0; font: inherit; color: var(--accent); text-decoration: underline; cursor: pointer; }
+#msg { border-radius: 8px; padding: 14px 16px; margin-bottom: 22px; font-size: 16px; background: #fbdfe1; color: #7d1230; }
+#msg.ok { background: #e2efdc; color: #23491f; }
+.foot { text-align: center; color: var(--soft); margin-top: 18px; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="./"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#c3264f"/><path d="M9 15h16v3H9zM10.500 18h13v7h-13zM17 15v10M17 15c-5 0-6-5-3-5 2 0 3 3 3 5 0-2 1-5 3-5 3 0 2 5-3 5" fill="none" stroke="#fff" stroke-width="1.700" stroke-linejoin="round"/></svg>EchoGifts</a>
+  <a href="./">Back to home</a>
+</div></header>
+
+<main>
+  <h1 id="title">Welcome back.</h1>
+  <p id="sub">Sign in to see your people and gift history.</p>
+  <div id="msg" role="alert" hidden></div>
+
+  <div id="social">
+    <button class="btn" id="google" type="button">
+      <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.500c3.540 0 6.710 1.220 9.210 3.600l6.850-6.850C35.900 2.380 30.470 0 24 0 14.620 0 6.510 5.380 2.560 13.220l7.980 6.190C12.430 13.720 17.740 9.500 24 9.500z"/><path fill="#4285F4" d="M46.980 24.550c0-1.570-.15-3.090-.38-4.550H24v9.020h12.940c-.58 2.960-2.260 5.480-4.780 7.180l7.730 6c4.510-4.180 7.090-10.360 7.090-17.650z"/><path fill="#FBBC05" d="M10.530 28.590c-.48-1.450-.76-2.990-.76-4.590s.27-3.140.76-4.590l-7.980-6.190C.92 16.460 0 20.120 0 24s.92 7.540 2.560 10.780l7.970-6.190z"/><path fill="#34A853" d="M24 48c6.480 0 11.930-2.130 15.890-5.810l-7.730-6c-2.150 1.450-4.920 2.300-8.160 2.300-6.260 0-11.570-4.220-13.470-9.910l-7.980 6.190C6.510 42.620 14.620 48 24 48z"/></svg>
+      Continue with Google
+    </button>
+    <div class="or">or</div>
+  </div>
+
+  <form id="form" novalidate>
+    <div data-for="signup"><label for="name">Your name</label><input id="name" name="name" autocomplete="name"></div>
+    <div data-for="signin signup forgot"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email"></div>
+    <div data-for="signin signup reset"><label for="password">Password</label><input id="password" name="password" type="password">
+      <p class="hint" data-for="signup reset">At least 8 characters.</p></div>
+    <button class="btn main" id="submit">Sign in</button>
+  </form>
+
+  <p class="foot" data-for="signin"><button class="text" type="button" data-go="forgot">Forgot your password?</button></p>
+  <p class="foot" data-for="signin">New here? <button class="text" type="button" data-go="signup">Create an account</button></p>
+  <p class="foot" data-for="signup forgot">Already have an account? <button class="text" type="button" data-go="signin">Sign in</button></p>
+  <p class="foot" data-for="signin signup"><a href="app.html">Continue as a guest</a></p>
+</main>
+
+<script src="supabase.js"></script>
+<script src="auth.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const copy = {
+    signin: ["Welcome back.", "Sign in to see your people and gift history.", "Sign in"],
+    signup: ["Create your account.", "Keep your people and gift history on every device.", "Create account"],
+    forgot: ["Reset your password.", "We’ll email you a link to choose a new one.", "Send reset link"],
+    reset: ["Choose a new password.", "You’ll be signed in as soon as it’s saved.", "Save password"],
+  };
+  const query = new URLSearchParams(location.search);
+  const hash = new URLSearchParams(location.hash.slice(1));
+  let mode = "signin";
+  let client = null;
+
+  function say(text, ok) {
+    $("msg").textContent = text;
+    $("msg").className = ok ? "ok" : "";
+    $("msg").hidden = !text;
+  }
+  function show(next, keepMessage) {
+    mode = next;
+    [$("title").textContent, $("sub").textContent, $("submit").textContent] = copy[mode];
+    document.querySelectorAll("[data-for]").forEach(e => { e.hidden = !e.dataset.for.split(" ").includes(mode); });
+    $("social").hidden = mode === "forgot" || mode === "reset";
+    $("password").autocomplete = mode === "signin" ? "current-password" : "new-password";
+    if (!keepMessage) say("");
+  }
+  function busy(on) { $("submit").disabled = $("google").disabled = on; }
+  const enter = () => location.replace("app.html");
+  const pageUrl = extra => new URL("login" + (extra || ""), location.origin).href;
+
+  function friendly(error) {
+    const text = (error?.code || "") + " " + (error?.message || error || "");
+    if (/invalid.*credentials/i.test(text)) return "That email and password don’t match. Try again, or use the way you first signed up, such as Google.";
+    if (/not.confirmed/i.test(text)) return "Please confirm your email first. The link is in your inbox.";
+    if (/already.*(registered|exists)/i.test(text)) return "You already have an account with this email. Sign in instead.";
+    if (/rate.limit|security purposes/i.test(text)) return "Too many tries. Wait a minute, then try again.";
+    if (/weak.password/i.test(text)) return "Please choose a stronger password.";
+    if (/same.password|different from the old/i.test(text)) return "Choose a password you haven’t used here before.";
+    if (/fetch|network/i.test(text)) return "We couldn’t reach the server. Check your connection and try again.";
+    if (/access_denied/i.test(text)) return "Google sign-in was cancelled. You can try again.";
+    console.error("Sign-in error:", error);
+    return "Something went wrong. Please try again.";
+  }
+
+  document.querySelectorAll("[data-go]").forEach(b => { b.onclick = () => show(b.dataset.go); });
+
+  $("google").onclick = async () => {
+    say(""); busy(true);
+    try {
+      if (!(await EchoAuth.googleEnabled())) {
+        say("Google sign-in isn’t switched on yet. Please use your email for now.");
+        return busy(false);
+      }
+      const { error } = await client.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: pageUrl(), queryParams: { prompt: "select_account" } },
+      });
+      if (error) throw error;
+    } catch (e) { say(friendly(e)); busy(false); }
+  };
+
+  $("form").onsubmit = async e => {
+    e.preventDefault();
+    const name = $("name").value.trim(), email = $("email").value.trim(), password = $("password").value;
+    if (mode === "signup" && !name) { say("Please enter your name."); return $("name").focus(); }
+    if (mode !== "reset" && !/^\S+@\S+\.\S+$/.test(email)) { say("Please enter a valid email address."); return $("email").focus(); }
+    if (mode !== "forgot" && !password) { say("Please enter your password."); return $("password").focus(); }
+    if ((mode === "signup" || mode === "reset") && password.length < 8) { say("Your password needs at least 8 characters."); return $("password").focus(); }
+    say(""); busy(true);
+    try {
+      if (mode === "signin") {
+        const { error } = await client.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        return enter();
+      }
+      if (mode === "signup") {
+        const { data, error } = await client.auth.signUp({ email, password, options: { data: { full_name: name }, emailRedirectTo: pageUrl() } });
+        if (error) throw error;
+        if (data.session) return enter();
+        show("signin", true);
+        say("Check your inbox for a link to confirm your email. If you already have an account, just sign in.", true);
+      }
+      if (mode === "forgot") {
+        const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo: pageUrl("?mode=reset") });
+        if (error) throw error;
+        say("If that email has an account, a reset link is on its way. Open it in this browser.", true);
+      }
+      if (mode === "reset") {
+        const { error } = await client.auth.updateUser({ password });
+        if (error) throw error;
+        return enter();
+      }
+    } catch (err) { say(friendly(err)); }
+    $("password").value = "";
+    busy(false);
+  };
+
+  (async () => {
+    show(hash.has("signup") ? "signup" : "signin");
+    addEventListener("hashchange", () => { if (location.hash === "#signup") show("signup"); });
+    busy(true);
+    client = await EchoAuth.init();
+    if (!client) return say("Sign-in isn’t set up on this site yet. You can still use EchoGifts as a guest.");
+    const { data: { session } } = await client.auth.getSession(); // also finishes a Google or email link
+    const failed = query.get("error") || hash.get("error");
+    if (session && query.get("mode") === "reset") show("reset");
+    else if (session) return enter();
+    else if (failed) say(friendly(failed));
+    else if (query.has("code")) say("That link has expired or was opened in a different browser. Please try again.");
+    if (location.search) history.replaceState(null, "", location.pathname);
+    busy(false);
+  })();
+}
+</script>
+</body>
+</html>

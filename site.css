@@ -1,0 +1,30 @@
+/* Shared look for the homepage and the sign-in page */
+:root {
+  --bg: #fbf5ec; --panel: #f6e9da; --paper: #fffdf9; --line: #dccbbb;
+  --ink: #2a1220; --soft: #67505a; --accent: #c3264f; --accent-deep: #9f1b3e; --gold: #f3b04b;
+  --serif: "Fraunces", Georgia, serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 "Instrument Sans", system-ui, sans-serif; overflow-x: clip; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(32px, 4.6vw, 50px); }
+h3 { font-size: 23px; line-height: 1.2; }
+p { margin: 0; }
+a { color: inherit; }
+.wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+.label { color: var(--accent); font-weight: 600; font-size: 15px; margin-bottom: 14px; }
+.lede { color: var(--soft); font-size: 19px; max-width: 56ch; margin-top: 16px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font: 600 22px/1 var(--serif); text-decoration: none; }
+.brand svg { width: 34px; height: 34px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 10px 24px; border-radius: 99px; border: 1.5px solid transparent; font: 600 16px/1.2 "Instrument Sans", system-ui, sans-serif; text-decoration: none; cursor: pointer; transition: background .15s, transform .15s; }
+.btn:active { transform: scale(.98); }
+.btn.main { background: var(--accent); color: #fff; }
+.btn.main:hover { background: var(--accent-deep); }
+.btn.line { border-color: var(--ink); background: transparent; color: var(--ink); }
+.btn.line:hover { background: var(--panel); }
+.btn:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
