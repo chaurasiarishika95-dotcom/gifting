@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EchoGifts: gifts that sound like them</title>
+<meta name="claude:search" content="Website for EchoGifts, an AI gift finder for India. The homepage explains how it works, has a short playable This or That quiz, and leads to a sign-in page and the EchoGifts app. Warm cream and raspberry look with tilted gift cards.">
+<meta name="description" content="Tell EchoGifts about someone you love. Get four gift ideas that fit them, the occasion and your budget in rupees.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+section { padding: clamp(68px, 9vw, 116px) 0; }
+nav { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+nav .wrap { display: flex; align-items: center; gap: 28px; min-height: 76px; }
+nav .links { display: flex; gap: 26px; margin-left: auto; }
+nav .links a { text-decoration: none; font-size: 16px; padding: 10px 0; }
+nav .links a:hover { color: var(--accent); }
+nav .acts { display: flex; gap: 10px; }
+nav .btn { min-height: 44px; padding: 8px 20px; font-size: 15px; white-space: nowrap; }
+
+.hero { padding: clamp(48px, 7vw, 92px) 0; background: radial-gradient(70% 90% at 85% 40%, #fbdccb 0, transparent 70%); }
+.hero .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+h1 { font-size: clamp(46px, 7.4vw, 88px); line-height: 1; }
+h1 em { color: var(--accent); font-weight: 400; display: block; }
+.hero .lede { margin-top: 26px; max-width: 46ch; }
+.also { margin-top: 18px; padding: 14px 18px; max-width: 46ch; background: #fbe0b4; border-radius: 8px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.facts { display: flex; flex-wrap: wrap; gap: 16px 40px; border-top: 1px solid var(--line); margin: 44px 0 0; padding: 24px 0 0; }
+.facts dt { font: 500 34px/1 var(--serif); }
+.facts dd { margin: 6px 0 0; color: var(--soft); font-size: 15px; }
+.pile { position: relative; height: 660px; }
+.gift { position: absolute; width: 260px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 18px 18px 20px; box-shadow: 0 14px 34px rgb(70 20 40 / .13); }
+.gift svg { display: block; width: 100%; height: auto; aspect-ratio: 320 / 220; border-radius: 3px; margin-bottom: 14px; }
+.gift h3 { font-size: 20px; }
+.gift p { font-size: 14.5px; line-height: 1.45; color: var(--soft); margin-top: 6px; }
+.gift b { color: var(--accent); font-weight: 600; }
+.g1 { left: 0; top: 0; transform: rotate(-4deg); z-index: 2; }
+.g2 { right: 0; top: 44px; transform: rotate(5deg); }
+.g3 { left: 9%; top: 328px; transform: rotate(-1.5deg); z-index: 3; }
+.pile small { position: absolute; right: 0; bottom: 20px; color: var(--soft); font-size: 13px; }
+
+/* People in the pictures: slow loops, off when the viewer asks for less motion */
+.scene g, .scene path { transform-box: view-box; }
+.sip { transform-origin: 113px 127px; animation: sip 7s ease-in-out infinite; }
+.cup { transform-origin: 145px 114px; animation: cup 7s ease-in-out infinite; }
+.nod { transform-origin: 98px 96px; animation: nod 7s ease-in-out infinite; }
+.sip.b, .cup.b, .nod.b { animation-delay: -3.5s; }
+.steam { animation: steam 3s ease-in-out infinite; }
+.steam.late { animation-delay: -1.5s; }
+.leaf { transform-box: fill-box !important; transform-origin: 50% 100%; animation: sway 6s ease-in-out infinite alternate; }
+.spin { animation: spin 1.1s linear infinite; }
+.grow { transform-origin: 160px 190px; animation: grow 6s ease-in-out infinite alternate; }
+.hl { animation: hl 6s ease-in-out infinite alternate; }
+.hr { animation: hr 6s ease-in-out infinite alternate; }
+.lean { transform-origin: 160px 180px; animation: sway 6s ease-in-out infinite alternate; }
+.bend { transform-origin: 160px 142px; animation: bend 6s ease-in-out infinite; }
+.tail { transform-origin: 174px 42px; animation: tail 6s ease-in-out infinite; }
+@keyframes sip { 0%, 35%, 85%, 100% { transform: none; } 52%, 68% { transform: rotate(-58deg); } }
+@keyframes cup { 0%, 35%, 85%, 100% { transform: none; } 52%, 68% { transform: rotate(36deg); } }
+@keyframes nod { 0%, 35%, 85%, 100% { transform: none; } 15% { transform: rotate(4deg); } 52%, 68% { transform: rotate(-4deg); } }
+@keyframes steam { 0% { opacity: 0; transform: translateY(6px); } 50% { opacity: .9; } 100% { opacity: 0; transform: translateY(-8px); } }
+@keyframes sway { from { transform: rotate(-1.5deg); } to { transform: rotate(2deg); } }
+@keyframes spin { to { stroke-dashoffset: -96; } }
+@keyframes grow { from { transform: scale(1.12, .8); } to { transform: scale(.96, 1.1); } }
+@keyframes hl { from { transform: translate(-3px, 5px); } to { transform: translate(2px, -3px); } }
+@keyframes hr { from { transform: translate(3px, 5px); } to { transform: translate(-2px, -3px); } }
+@keyframes bend { 0%, 50%, 100% { transform: none; } 20%, 30% { transform: rotate(-17deg); } 70%, 80% { transform: rotate(17deg); } }
+@keyframes tail { 0%, 50%, 100% { transform: none; } 25% { transform: rotate(22deg); } 75% { transform: rotate(-14deg); } }
+
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 52px; }
+.trio div { border-top: 2px solid var(--accent); padding-top: 20px; }
+.trio p, .who p, .steps p { color: var(--soft); margin-top: 8px; }
+.gap { font: italic 400 clamp(24px, 3vw, 34px)/1.3 var(--serif); text-align: center; margin: 72px auto 0; max-width: 26ch; }
+
+.how { background: var(--panel); }
+.steps { list-style: none; margin: 52px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: s; }
+.steps li { background: var(--paper); border-radius: 8px; padding: 28px; counter-increment: s; }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: #fff; font: 500 19px/1 var(--serif); margin-bottom: 20px; }
+
+.play { background: var(--ink); color: #fdf3ea; }
+.play .wrap { display: grid; grid-template-columns: 1fr 1.25fr; gap: 56px; align-items: center; }
+.play .label { color: var(--gold); }
+.play .lede { color: #d9c3c8; }
+.quiz { min-height: 348px; display: flex; flex-direction: column; }
+.quiz > p { color: #d9c3c8; }
+.quiz h3 { font-size: 30px; margin: 6px 0 22px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.pair button { font: inherit; text-align: left; color: var(--ink); background: var(--bg); border: 0; border-radius: 10px; padding: 26px 22px; min-height: 190px; display: flex; flex-direction: column; justify-content: flex-end; cursor: pointer; transition: background .15s, transform .15s; }
+.pair button:hover { background: var(--gold); transform: translateY(-4px) rotate(-1deg); }
+.pair b { font: 500 25px/1.15 var(--serif); }
+.pair span { color: var(--soft); font-size: 15.5px; margin-top: 6px; }
+.pair button:hover span { color: var(--ink); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0 0 24px; }
+.tags li { background: #4a2738; border-radius: 99px; padding: 8px 16px; }
+.quiz .cta { margin-top: 22px; }
+.quiz .btn.line { border-color: #fdf3ea; color: #fdf3ea; }
+.quiz .btn.line:hover { background: #4a2738; }
+
+.who { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; margin-top: 44px; }
+.who div { border-top: 1px solid var(--line); padding: 28px 0 34px; }
+.fest { font: 400 clamp(26px, 3.6vw, 42px)/1.35 var(--serif); margin-top: 28px; }
+.fest i { color: var(--accent); }
+
+.join { background: var(--accent); color: #fff; }
+.join .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: center; }
+.join .lede { color: #ffe3e6; }
+.card { background: var(--bg); color: var(--ink); border-radius: 12px; padding: 34px; }
+.card p { color: var(--soft); margin: 10px 0 22px; }
+.card .btn { width: 100%; }
+.card p.alt { margin: 18px 0 0; text-align: center; font-size: 16px; }
+
+.faq .wrap { display: grid; grid-template-columns: 1fr 1.6fr; gap: 56px; }
+details { border-top: 1px solid var(--line); }
+details:last-child { border-bottom: 1px solid var(--line); }
+summary { font: 500 21px/1.3 var(--serif); padding: 20px 0; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--accent); font-size: 26px; line-height: 1; }
+details[open] summary::after { content: "−"; }
+details p { color: var(--soft); padding: 0 40px 24px 0; }
+
+footer { background: var(--ink); color: #e9d6d9; padding: 48px 0; }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; }
+footer p { margin-right: auto; font-size: 15px; }
+footer a:not(.brand) { padding: 10px 0; }
+
+@media (max-width: 940px) {
+  nav .links { display: none; }
+  nav .acts { margin-left: auto; }
+  .hero .wrap, .play .wrap, .join .wrap, .faq .wrap { grid-template-columns: 1fr; }
+  .trio, .steps { grid-template-columns: 1fr; }
+  .pile { max-width: 520px; width: 100%; margin-inline: auto; }
+}
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  nav .btn { padding: 8px 15px; }
+  nav .brand { font-size: 19px; }
+  .pile { height: auto; display: grid; gap: 14px; }
+  .gift { position: static; width: 88%; }
+  .g2 { justify-self: end; transform: rotate(2deg); }
+  .g1, .g3 { transform: rotate(-1.5deg); }
+  .pile small { position: static; }
+  .who { grid-template-columns: 1fr; }
+  .pair button { padding: 18px 16px; min-height: 160px; }
+  .pair b { font-size: 21px; }
+}
+@media (max-width: 400px) { nav .acts .line { display: none; } }
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#c3264f"/><path d="M9 15h16v3H9zM10.500 18h13v7h-13zM17 15v10M17 15c-5 0-6-5-3-5 2 0 3 3 3 5 0-2 1-5 3-5 3 0 2 5-3 5" fill="none" stroke="#fff" stroke-width="1.700" stroke-linejoin="round"/></svg>EchoGifts</a>
+    <div class="links">
+      <a href="#how">How it works</a><a href="#play">Try the quiz</a><a href="#who">Who it’s for</a><a href="#faq">Questions</a>
+    </div>
+    <div class="acts">
+      <a class="btn line" data-out href="login.html">Sign in</a>
+      <a class="btn main" data-out href="login.html#signup">Get started</a>
+      <a class="btn main" data-in hidden href="app.html">Open EchoGifts</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Gifts that sound <em>like them.</em></h1>
+      <p class="lede">You know the person. You just can’t think of the gift. Tell EchoGifts what they love, what they’d hate and what you want to spend, and get four ideas chosen for them.</p>
+      <p class="also"><b>Not just things.</b> A pottery class, a cooking workshop, a trek or a weekend in Goa can be the gift too.</p>
+      <div class="cta">
+        <a class="btn main" data-out href="login.html#signup">Find your first gift</a>
+        <a class="btn main" data-in hidden href="app.html">Go to your people</a>
+        <a class="btn line" href="#how">See how it works</a>
+      </div>
+      <dl class="facts">
+        <div><dt>4</dt><dd>ideas every time</dd></div>
+        <div><dt>15</dt><dd>this-or-that questions</dd></div>
+        <div><dt>16</dt><dd>occasions, Rakhi to Eid</dd></div>
+      </dl>
+    </div>
+    <div class="pile">
+      <article class="gift g1">
+        <svg class="scene" viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A mother and daughter drinking tea together on a balcony"><path fill="#fbd3b4" d="M0 0h320v220H0z"/><circle cx="160" cy="62" r="30" fill="#f3b04b"/><path fill="#eeb39b" d="M0 104h34V70h40v34h30V84h34v20h44V78h36v26h30V62h38v42h34v60H0z"/><path fill="#fbd3b4" d="M44 80h8v9h-8zM58 80h8v9h-8zM226 86h7v8h-7zM258 74h8v9h-8zM270 74h8v9h-8z"/><path fill="#e9c9a8" d="M0 172h320v48H0z"/><path d="M0 118h320M0 172h320" stroke="#7a4a5a" stroke-width="6"/><path d="M12 118v54M36 118v54M60 118v54M84 118v54M108 118v54M132 118v54M156 118v54M180 118v54M204 118v54M228 118v54M252 118v54M276 118v54M300 118v54" stroke="#7a4a5a" stroke-width="3"/>
+<g class="leaf"><path d="M22 176c-2-26-14-34-20-38M22 176c0-30 4-42 12-50M22 176c4-20 14-26 22-28" fill="none" stroke="#2f6b4b" stroke-width="7" stroke-linecap="round"/></g><path fill="#c3264f" d="M8 174h28l-4 28H12z"/>
+<g transform="translate(-6 6)"><path d="M66 158h58M72 158v42M118 158v42M68 158c-6-20-8-40-6-58" fill="none" stroke="#8d5a3c" stroke-width="6" stroke-linecap="round"/>
+<path d="M124 158l6 36" stroke="#b9764f" stroke-width="10" stroke-linecap="round"/><path d="M126 198h20" stroke="#2a1220" stroke-width="7" stroke-linecap="round"/>
+<path d="M80 96c10-8 24-6 28 6l4 34c14 0 26 6 28 16l2 34c-10 5-20 5-28 2l-6-24H78c-8-22-8-48 2-68z" fill="#c3264f"/><path d="M84 95c10 20 22 44 26 72M80 100c-6 24-4 46 0 64" fill="none" stroke="#f3b04b" stroke-width="4"/>
+<g class="nod a"><path d="M92 80h13v18a8 8 0 0 1-13 0z" fill="#b9764f"/><circle cx="80" cy="66" r="11" fill="#2a1220"/><circle cx="76" cy="62" r="4" fill="#fffdf9"/><path d="M84 64a18 18 0 0 1 35-6l1 7 5 7-5 2c0 9-5 15-14 15-13 0-22-10-22-25z" fill="#b9764f"/><path d="M107 66q4 3 7 0M109 79q4 2 7-1" fill="none" stroke="#2a1220" stroke-width="2" stroke-linecap="round"/><circle cx="105" cy="75" r="4" fill="#c3264f" opacity=".28"/><path d="M83 74c-6-24 8-34 21-33 9 0 15 6 16 13-12 1-20 3-25 9-2 5-4 9-6 14z" fill="#2a1220"/></g>
+<path d="M95 106l17 20" stroke="#9f1b3e" stroke-width="15" stroke-linecap="round"/>
+<g class="sip a"><path d="M113 127l31-13" stroke="#b9764f" stroke-width="9" stroke-linecap="round"/><g class="cup a"><path d="M139 98h18v11a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7z" fill="#fffdf9"/><path d="M139 103h18" stroke="#f3b04b" stroke-width="3"/><circle cx="145" cy="114" r="5" fill="#b9764f"/></g></g></g><g transform="translate(326 6) scale(-1 1)"><path d="M66 158h58M72 158v42M118 158v42M68 158c-6-20-8-40-6-58" fill="none" stroke="#8d5a3c" stroke-width="6" stroke-linecap="round"/>
+<path d="M124 158l6 36" stroke="#c98a60" stroke-width="10" stroke-linecap="round"/><path d="M126 198h20" stroke="#2a1220" stroke-width="7" stroke-linecap="round"/>
+<path d="M80 96c10-8 24-6 28 6l4 34c14 0 26 6 28 16l2 34c-10 5-20 5-28 2l-6-24H78c-8-22-8-48 2-68z" fill="#22558c"/>
+<g class="nod b"><path d="M92 80h13v18a8 8 0 0 1-13 0z" fill="#c98a60"/><path d="M90 50c-16 6-18 30-14 62 1 8 10 8 12 0 2-20 2-30 8-40z" fill="#2a1220"/><circle cx="82" cy="110" r="4" fill="#f3b04b"/><path d="M84 64a18 18 0 0 1 35-6l1 7 5 7-5 2c0 9-5 15-14 15-13 0-22-10-22-25z" fill="#c98a60"/><path d="M107 66q4 3 7 0M109 79q4 2 7-1" fill="none" stroke="#2a1220" stroke-width="2" stroke-linecap="round"/><circle cx="105" cy="75" r="4" fill="#c3264f" opacity=".28"/><path d="M83 74c-6-24 8-34 21-33 9 0 15 6 16 13-12 1-20 3-25 9-2 5-4 9-6 14z" fill="#2a1220"/></g>
+<path d="M95 106l17 20" stroke="#1a4270" stroke-width="15" stroke-linecap="round"/>
+<g class="sip b"><path d="M113 127l31-13" stroke="#c98a60" stroke-width="9" stroke-linecap="round"/><g class="cup b"><path d="M139 98h18v11a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7z" fill="#fffdf9"/><path d="M139 103h18" stroke="#f3b04b" stroke-width="3"/><circle cx="145" cy="114" r="5" fill="#c98a60"/></g></g></g>
+<path d="M160 168v36M144 206h32" stroke="#8d5a3c" stroke-width="6" stroke-linecap="round"/><ellipse cx="160" cy="166" rx="25" ry="6" fill="#b57a54"/><path d="M148 146h24l3 18h-30zM174 152l9-6M152 146c0-9 16-9 16 0" fill="#fffdf9" stroke="#fffdf9" stroke-width="3" stroke-linecap="round"/><g fill="none" stroke="#fffdf9" stroke-width="3.500" stroke-linecap="round"><path class="steam" d="M155 134c-5-6 5-9 0-16"/><path class="steam late" d="M165 134c-5-6 5-9 0-16"/></g></svg>
+        <h3>Masala chai kit</h3><p>For Amma. <b>Why:</b> evening tea on the balcony is your time together.</p>
+      </article>
+      <article class="gift g2">
+        <svg class="scene" viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A woman shaping a clay pot on a spinning pottery wheel"><path fill="#c9dbe6" d="M0 0h320v220H0z"/><path fill="#a9c3d3" d="M0 182h320v38H0z"/><path d="M10 76h76M234 76h76M234 138h76" stroke="#8d5a3c" stroke-width="6" stroke-linecap="round"/><path fill="#22558c" d="M22 73c-7-12-3-20 3-24v-7h12v7c6 4 10 12 3 24z"/><path fill="#fffdf9" d="M54 73c-3-10-3-16-3-22h24c0 6 0 12-3 22zM282 135c-4-9-4-14-4-20h24c0 6 0 11-4 20z"/><path fill="#c3264f" d="M246 73c-10-9-6-22 4-26v-6h14v6c10 4 14 17 4 26z"/><path fill="#f3b04b" d="M282 73V46h18v27zM246 135c-6-12-2-22 4-25v-6h10v6c6 3 10 13 4 25z"/>
+<path d="M112 206c-6-38 4-62 48-62s54 24 48 62z" fill="#6d3f8d"/>
+<g class="lean"><path d="M126 112c4-14 18-18 34-18s30 4 34 18l6 62h-80z" fill="#f3b04b"/><path d="M138 96l4 26h36l4-26M134 122h52l6 56h-64z" fill="#9f1b3e"/><path d="M151 76h18v20a9 9 0 0 1-18 0z" fill="#a9683f"/>
+<path d="M136 62c0-22 10-32 24-32s24 10 24 32c0 10-2 16-6 20h-36c-4-4-6-10-6-20z" fill="#2a1220"/><circle cx="160" cy="26" r="12" fill="#2a1220"/><path d="M148 26h24" stroke="#c3264f" stroke-width="4"/><path d="M142 58c0-10 8-14 18-14s18 4 18 14c0 16-7 27-18 27s-18-11-18-27z" fill="#b9764f"/><path d="M142 58c2-8 10-10 16-14 6 6 14 6 20 14 0-14-8-20-18-20s-18 6-18 20z" fill="#2a1220"/><path d="M148 63q4 3 8 0M164 63q4 3 8 0M154 74q6 5 12 0" fill="none" stroke="#2a1220" stroke-width="2.200" stroke-linecap="round"/><circle cx="147" cy="70" r="4" fill="#c3264f" opacity=".3"/><circle cx="173" cy="70" r="4" fill="#c3264f" opacity=".3"/></g>
+<path fill="#8d5a3c" d="M110 192h100l-8 28h-84z"/><ellipse cx="160" cy="190" rx="66" ry="11" fill="#d9a074"/><ellipse class="spin" cx="160" cy="190" rx="50" ry="7" fill="none" stroke="#8d5a3c" stroke-width="2.500" stroke-dasharray="26 22"/>
+<g class="grow"><path d="M146 138h28c-3 10 14 16 14 32 0 12-10 20-28 20s-28-8-28-20c0-16 17-22 14-32z" fill="#c4693f"/><ellipse cx="160" cy="138" rx="14" ry="4" fill="#7a3a20"/><path class="spin" d="M134 164c16 7 36 7 52 0M134 176c16 7 36 7 52 0" fill="none" stroke="#e39a70" stroke-width="3" stroke-dasharray="18 12"/></g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><g class="hl"><path d="M130 114l-22 34" stroke="#f3b04b" stroke-width="18"/><path d="M107 150l24 14" stroke="#b9764f" stroke-width="11"/><path d="M130 158v12" stroke="#b9764f" stroke-width="10"/></g><g class="hr"><path d="M190 114l22 34" stroke="#f3b04b" stroke-width="18"/><path d="M213 150l-24 14" stroke="#b9764f" stroke-width="11"/><path d="M190 158v12" stroke="#b9764f" stroke-width="10"/></g></g></svg>
+        <h3>A pottery class</h3><p>For a best friend. <b>Why:</b> loves making things, owns enough already.</p>
+      </article>
+      <article class="gift g3">
+        <svg class="scene" viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A woman doing a side stretch on an exercise mat"><path fill="#f7cfc9" d="M0 0h320v220H0z"/><path fill="#e8a9a5" d="M0 172h320v48H0z"/><path fill="#fffdf9" d="M24 24h92v110H24z"/><path fill="#c9dbe6" d="M31 31h78v96H31z"/><circle cx="82" cy="62" r="15" fill="#f3b04b"/><path fill="#86ad8d" d="M31 106c18-18 34-6 44-2 12-8 24-6 34 2v21H31z"/><path d="M70 31v96M31 80h78" stroke="#fffdf9" stroke-width="5"/>
+<g class="leaf"><path d="M278 164c-2-40-18-54-28-60M278 164c0-46 4-66 12-78M278 164c4-32 18-42 30-46" fill="none" stroke="#2f6b4b" stroke-width="10" stroke-linecap="round"/></g><path fill="#c3264f" d="M260 158h36l-5 34h-26z"/>
+<path fill="#6d3f8d" d="M92 188h136l18 18H74z"/><path d="M82 200h156" stroke="#875aa6" stroke-width="3"/>
+<g fill="none" stroke-linecap="round"><path d="M152 136l-18 54M168 136l18 54" stroke="#2a1220" stroke-width="19"/><path d="M133 188v5M187 188v5" stroke="#b9764f" stroke-width="10"/><path d="M133 196h-10M187 196h10" stroke="#fffdf9" stroke-width="9"/></g>
+<g class="bend"><g fill="none" stroke="#c98a60" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M143 88L132 52l25-34M177 88l11-36-25-34"/></g><path d="M138 86c8-5 36-5 44 0 0 18-6 26-6 34l3 24h-38l3-24c0-8-6-16-6-34z" fill="#c3264f"/><path d="M141 128h38l1 16h-40z" fill="#2a1220"/><path d="M153 72h14v14a7 7 0 0 1-14 0z" fill="#b57a50"/><g class="tail"><path d="M174 40c18 4 20 24 12 42-8-8-10-24-16-32z" fill="#2a1220"/></g><path d="M142 56c0-14 8-20 18-20s18 6 18 20c0 14-7 24-18 24s-18-10-18-24z" fill="#c98a60"/><path d="M141 58c-3-20 8-28 19-28s22 8 19 28c-4-10-12-14-19-14s-15 4-19 14z" fill="#2a1220"/><path d="M142 50c10-6 26-6 36 0" fill="none" stroke="#f3b04b" stroke-width="4"/><path d="M148 60q4 3 8 0M164 60q4 3 8 0M154 70q6 5 12 0" fill="none" stroke="#2a1220" stroke-width="2.200" stroke-linecap="round"/><circle cx="147" cy="67" r="3.500" fill="#c3264f" opacity=".3"/><circle cx="173" cy="67" r="3.500" fill="#c3264f" opacity=".3"/></g></svg>
+        <h3>Cork exercise mat</h3><p>For your sister. <b>Why:</b> she stretches every morning and avoids plastic.</p>
+      </article>
+      <small>Sample ideas</small>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="label">The problem</p>
+    <h2>Most gifts are chosen the night before.</h2>
+    <p class="lede">You care, so you start searching. An hour later you order the same candle as last year.</p>
+    <div class="trio">
+      <div><h3>You know them. You can’t name the gift.</h3><p>“She likes yoga and old Hindi songs” is not something a shopping site can search.</p></div>
+      <div><h3>Bestsellers fit everyone, so they fit no one.</h3><p>Marketplaces show what sold last week, not what your brother would keep.</p></div>
+      <div><h3>Asking them spoils it.</h3><p>And “anything is fine” is never the whole truth.</p></div>
+    </div>
+    <p class="gap">You already have the answer. It needs turning into a gift.</p>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <p class="label">How it works</p>
+    <h2>From “no idea” to a gift with a reason.</h2>
+    <ol class="steps">
+      <li><h3>Add someone</h3><p>Their interests, what’s new in their life, and anything they would not want.</p></li>
+      <li><h3>Play This or That</h3><p>Not sure what they like? Chai or coffee, hills or Goa. Fifteen quick picks build their gift profile.</p></li>
+      <li><h3>Set the occasion</h3><p>Birthday, Diwali, new job or just because. Budgets start under ₹500.</p></li>
+      <li><h3>Get four ideas</h3><p>Products or experiences, each with a price range and the reason it suits them. Indian brands come first when they fit.</p></li>
+      <li><h3>Ask for changes</h3><p>Tell Gift Scout “under ₹1,000” or “something more traditional” and the list changes.</p></li>
+      <li><h3>Remember how it went</h3><p>Look it up on Amazon India, then note how they liked it so you don’t repeat a gift.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="play" id="play">
+  <div class="wrap">
+    <div>
+      <p class="label">Try it now</p>
+      <h2>Think of one person. Pick for them.</h2>
+      <p class="lede">Four questions from the real quiz. No account needed.</p>
+    </div>
+    <div class="quiz" id="quiz" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="who">
+  <div class="wrap">
+    <p class="label">Who it’s for</p>
+    <h2>For everyone on your list.</h2>
+    <div class="who">
+      <div><h3>Parents who say “don’t spend on me”</h3><p>Ideas that feel useful and personal, and skip what they already told you not to buy.</p></div>
+      <div><h3>Friends who have moved away</h3><p>New city, new flat, new job. Add what changed and the ideas follow.</p></div>
+      <div><h3>Brothers and sisters</h3><p>Rakhi comes every year. Your gift history helps you do something different.</p></div>
+      <div><h3>Colleagues and in-laws</h3><p>When you know a little but not a lot, the quiz fills in the gaps.</p></div>
+    </div>
+    <p class="fest">Birthdays, <i>Diwali</i>, Rakhi, <i>Eid</i>, Holi, <i>Pongal</i>, Navratri, weddings, <i>new jobs</i>, new homes and new babies.</p>
+  </div>
+</section>
+
+<section class="join">
+  <div class="wrap">
+    <div><h2>Whose birthday is next?</h2><p class="lede">Start with one person. With an account, your people and gift history are there on every device you sign in to.</p></div>
+    <div class="card">
+      <h3>Create your account</h3><p>Use Google or your email.</p>
+      <a class="btn main" data-out href="login.html#signup">Get started</a>
+      <a class="btn main" data-in hidden href="app.html">Open EchoGifts</a>
+      <p class="alt" data-out>Just looking? <a href="app.html">Continue as a guest</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <h2>Questions, answered.</h2>
+    <div>
+      <details open><summary>Do I need an account?</summary><p>No. You can use EchoGifts as a guest and your people are saved in that browser only. When you sign in, anyone you added as a guest comes with you.</p></details>
+      <details><summary>Where do the ideas come from?</summary><p>An AI model (Google Gemini) reads the details you entered and suggests four gifts with a price range and a reason. Check the live price and availability before you buy.</p></details>
+      <details><summary>Can it suggest experiences, not just products?</summary><p>Yes. Classes, workshops, treks and short trips can appear among your four ideas. To see more, ask Gift Scout for “only experiences” or open the Experience section of the Marketplace.</p></details>
+      <details><summary>Do you sell the gifts?</summary><p>No. For products, the buy button opens a search on Amazon India. For experiences, you book directly with the provider.</p></details>
+      <details><summary>What do you get from my Google account?</summary><p>Your name, email address and profile photo. EchoGifts can’t read your mail, contacts or calendar.</p></details>
+      <details><summary>Will the other person know?</summary><p>No. Nothing is sent to the people you add.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top">EchoGifts</a><p>Made for gifting in India.</p>
+    <a href="#how">How it works</a><a href="app.html">Use as a guest</a><a href="login.html">Sign in</a>
+  </div>
+</footer>
+
+<script>
+{
+  // Signed in already? Point the buttons at the app instead.
+  let signedIn = false;
+  try { signedIn = !!localStorage.getItem("echo-auth"); } catch {}
+  document.querySelectorAll("[data-in]").forEach(e => { e.hidden = !signedIn; });
+  document.querySelectorAll("[data-out]").forEach(e => { e.hidden = signedIn; });
+
+  const questions = [
+    ["Their daily ritual", ["Chai person", "Many cups, extra masala", "Loves chai"], ["Coffee person", "Filter or cold brew", "Coffee enthusiast"]],
+    ["Their dream weekend", ["Hill station", "Shimla, Ooty, Manali", "Hills and trekking"], ["Goa", "Beach, shacks, sunsets", "Beach and slow days"]],
+    ["Their perfect evening", ["House party", "Home, friends, food", "Loves hosting"], ["Go out", "Cafes, events, exploring", "Always exploring"]],
+    ["The gift they would love", ["An experience", "Workshops, trips, memories", "Prefers experiences"], ["A beautiful object", "Something to keep forever", "Keeps things forever"]],
+  ];
+  const box = document.getElementById("quiz");
+  let picks = [];
+  function draw(focus) {
+    if (picks.length < questions.length) {
+      const [title, a, b] = questions[picks.length];
+      box.innerHTML = `<p>${picks.length + 1} of ${questions.length}</p><h3 tabindex="-1">${title}</h3><div class="pair">${
+        [a, b].map((o, i) => `<button type="button" data-pick="${i + 1}"><b>${o[0]}</b><span>${o[1]}</span></button>`).join("")}</div>`;
+    } else {
+      box.innerHTML = `<p>That was quick</p><h3 tabindex="-1">Here’s who you’re buying for</h3><ul class="tags">${
+        picks.map(t => `<li>${t}</li>`).join("")}</ul><p>The full quiz asks eleven more, then EchoGifts turns the answers into gift ideas.</p>
+        <div class="cta"><a class="btn main" href="app.html#quiz">Take the full quiz</a><button type="button" class="btn line" data-again>Start again</button></div>`;
+    }
+    if (focus) box.querySelector("h3").focus({ preventScroll: true });
+  }
+  box.addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.pick) picks.push(questions[picks.length][b.dataset.pick][2]); else picks = [];
+    draw(true);
+  });
+  draw(false);
+}
+</script>
+</body>
+</html>
